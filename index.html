@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>YOUNG BOT | Aluguer de Bots para Grupos</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0a1a, #03010a);
+            font-family: 'Inter', sans-serif;
+            color: #f0f2f5;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Glow e cards */
+        .glass-card {
+            background: rgba(18, 16, 32, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            border: 1px solid rgba(138, 92, 246, 0.3);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(138, 92, 246, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 25px 40px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(170, 120, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Header hero */
+        .hero {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(135deg, rgba(98, 0, 234, 0.2), rgba(22, 0, 94, 0.5));
+            border-radius: 2.5rem;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #c084fc, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: rgba(0, 0, 0, 0.5);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin-top: 0.8rem;
+        }
+
+        .badge-aluguel {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 0.6rem 1.5rem;
+            border-radius: 80px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            border-left: 3px solid #facc15;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Grid / seções */
+        section {
+            margin-bottom: 2.8rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.4rem;
+            border-left: 5px solid #a855f7;
+            padding-left: 1rem;
+        }
+
+        .section-title i {
+            color: #facc15;
+            font-size: 1.7rem;
+        }
+
+        /* Tabela de preços responsiva */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 1.5rem;
+        }
+
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: 500;
+            background: rgba(10, 8, 20, 0.7);
+            border-radius: 1.5rem;
+            overflow: hidden;
+        }
+
+        .pricing-table th, 
+        .pricing-table td {
+            padding: 1rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(138, 92, 246, 0.3);
+        }
+
+        .pricing-table th {
+            background: #1e1a3a;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #facc15;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pricing-table td:first-child {
+            font-weight: 600;
+            text-align: left;
+            padding-left: 1.5rem;
+        }
+
+        .pricing-table td:last-child {
+            font-weight: 800;
+            color: #bbf0ff;
+            font-size: 1.1rem;
+        }
+
+        .pricing-table tr:hover td {
+            background: rgba(138, 92, 246, 0.15);
+        }
+
+        /* lista de bónus e comandos */
+        .bonus-list, .commands-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .bonus-item {
+            background: rgba(34, 27, 58, 0.7);
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border: 1px solid #4c1d95;
+            transition: all 0.2s;
+        }
+
+        .bonus-item i {
+            font-size: 1.8rem;
+            color: #facc15;
+        }
+
+        .bonus-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .bonus-text span {
+            background: #facc1522;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            margin-left: 0.6rem;
+            color: #ffde7a;
+        }
+
+        /* Comandos estilo terminal */
+        .command-block {
+            background: #0b0a14;
+            border-radius: 1.2rem;
+            padding: 0.2rem;
+            border: 1px solid #2e2a4a;
+        }
+
+        .command-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid #2a2442;
+            gap: 0.6rem;
+        }
+
+        .command-item:last-child {
+            border-bottom: none;
+        }
+
+        .command-code {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            background: #00000055;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            color: #d6bbff;
+            letter-spacing: 0.3px;
+            font-size: 1rem;
+            border: 1px solid #5b3d9e;
+        }
+
+        .command-desc {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .command-desc i {
+            color: #a855f7;
+        }
+
+        .badge-dono {
+            background: #dc2626;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        /* Pagamento e contato */
+        .payment-info {
+            background: linear-gradient(145deg, #15122b, #0b0a1a);
+            border-radius: 1.5rem;
+            padding: 1.4rem 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .mpesa-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .mpesa-number {
+            font-size: 1.7rem;
+            font-weight: 800;
+            font-family: monospace;
+            background: #00000066;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-copy {
+            background: #3b2a5e;
+            border: none;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.15s;
+            font-weight: 600;
+        }
+
+        .btn-copy:hover {
+            background: #5b3f9e;
+            transform: scale(0.97);
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .whatsapp-btn {
+            background: #075e54;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.3rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1px solid #0fcf94;
+        }
+
+        .whatsapp-btn:hover {
+            background: #054a42;
+            transform: scale(1.02);
+            gap: 0.8rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.2rem;
+            border-top: 1px dashed #4a3a7a;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        /* grids */
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+            .pricing-table th, .pricing-table td {
+                padding: 0.7rem 0.4rem;
+                font-size: 0.85rem;
+            }
+            .mpesa-number {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* tooltip notificação */
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2e2a4e;
+            backdrop-filter: blur(12px);
+            color: #facc15;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 999;
+            font-size: 0.9rem;
+            border-left: 3px solid #facc15;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <!-- HERO com chamada principal -->
+    <div class="hero glass-card">
+        <div style="display: flex; justify-content: center; margin-bottom: 10px;">
+            <i class="fas fa-robot" style="font-size: 3rem; color: #c084fc;"></i>
+        </div>
+        <h1>YOUNG BOT</h1>
+        <div class="badge-aluguel">
+            <i class="fas fa-coins"></i> 💰 ALUGUEL DO BOT 💰  
+            <i class="fas fa-rocket"></i> 🚀 ACTIVEO SEU GRUPO! 🚀
+        </div>
+        <div class="tagline">
+            <i class="fas fa-bolt"></i> Potência, automação e segurança para o seu grupo
+        </div>
+    </div>
+
+    <!-- TABELA DE PREÇOS -->
+    <section>
+        <div class="section-title">
+            <i class="fas fa-calendar-alt"></i>
+            <span>📅 TABELA DE PREÇOS</span>
+        </div>
+        <div class="table-wrapper glass-card">
+            <table class="pricing-table">
+                <thead>
+                    <tr><th>PERÍODO</th><th>PREÇO (MT)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 dia</td><td>15 MT</td></tr>
+                    <tr><td>2 dias</td><td>30 MT</td></tr>
+                    <tr><td>3 dias</td><td>45 MT</td></tr>
+                    <tr><td>4 dias</td><td>60 MT</td></tr>
+                    <tr><td>5 dias</td><td>75 MT</td></tr>
+                    <tr><td>7 dias</td><td>90 MT</td></tr>
+                    <tr><td>15 dias</td><td>175 MT</td></tr>
+                    <tr><td>30 dias</td><td>325 MT</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- BÓNUS ESPECIAIS + COMANDOS em duas colunas para melhor aproveitamento -->
+    <div class="two-columns">
+        <!-- BÓNUS -->
+        <section>
+            <div class="section-title">
+                <i class="fas fa-gift"></i>
+                <span>🎁 BÓNUS ESPECIAIS</span>
+            </div>
+            <div class="bonus-list glass-card">
+                <div class="bonus-item">
+                    <i class="fas fa-calendar-week"></i>
+                    <div class="bonus-text">7 dias → <span>+1 dia grátis 🎉</span></div>
+                </div>
+                <div class="bonus-item">
+                    <i class="fas fa-calendar-plus"></i>
+                    <div class="bonus-text">15 dias → <span>+2 dias grátis 🎉</span></div>
+                </div>
+                <div class="bonus-item">
+                    <i class="fas fa-calendar-check"></i>
+                    <div class="bonus-text">30 dias → <span>+5 dias grátis 🎉</span></div>
+                </div>
+                <div class="bonus-item">
+                    <i class="fas fa-star-of-life"></i>
+                    <div class="bonus-text">Bónus acumulativo — mais dias, mais vantagens!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMANDOS DE ALUGUEL -->
+        <section>
+            <div class="section-title">
+                <i class="fas fa-terminal"></i>
+                <span>⚙️ COMANDOS DE ALUGUEL</span>
+            </div>
+            <div class="command-block glass-card">
+                <div class="command-item">
+                    <span class="command-code">+alugar [dias]</span>
+                    <span class="command-desc"><i class="fas fa-play-circle"></i> Activar no grupo</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-code">+verplano</span>
+                    <span class="command-desc"><i class="fas fa-eye"></i> Ver dias restantes</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-code">+renovar [dias]</span>
+                    <span class="command-desc"><i class="fas fa-sync-alt"></i> Adicionar mais dias</span>
+                </div>
+                <div class="command-item">
+                    <span class="command-code">+remoaluguer [dias]</span>
+                    <span class="command-desc"><i class="fas fa-user-shield"></i> Remover dias <span class="badge-dono">dono</span></span>
+                </div>
+            </div>
+            <div style="margin-top: 12px; font-size: 0.8rem; text-align: right; opacity: 0.7;">
+                <i class="fas fa-info-circle"></i> Use no grupo onde o bot estiver presente
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGAMENTO + CONTATO juntos mas organizados -->
+    <div class="two-columns">
+        <!-- PAGAMENTO -->
+        <section>
+            <div class="section-title">
+                <i class="fas fa-credit-card"></i>
+                <span>💳 PAGAMENTO</span>
+            </div>
+            <div class="payment-info glass-card">
+                <div class="mpesa-details">
+                    <div><i class="fas fa-mobile-alt"></i> <strong>M-Pesa:</strong></div>
+                    <div class="mpesa-number">
+                        <span id="mpesaNumber">846257059</span>
+                        <button class="btn-copy" id="copyMpesaBtn"><i class="far fa-copy"></i> Copiar</button>
+                    </div>
+                    <div><i class="fas fa-user"></i> <strong>Nome:</strong> Isabel João</div>
+                    <div style="margin-top: 0.6rem; background: #1e1a3a; padding: 0.4rem 0.8rem; border-radius: 1rem;">
+                        <i class="fas fa-receipt"></i> 📌 Envie comprovativo ao dono via WhatsApp
+                    </div>
+                </div>
+                <div>
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: #facc15;"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTRATAR / WHATSAPP -->
+        <section>
+            <div class="section-title">
+                <i class="fab fa-whatsapp"></i>
+                <span>📞 CONTRATAR</span>
+            </div>
+            <div class="glass-card" style="padding: 1.2rem 1.5rem;">
+                <div style="margin-bottom: 0.8rem; font-weight: 600;"><i class="fas fa-headset"></i> Fale connosco via WhatsApp:</div>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/258879052496?text=Olá!%20Quero%20alugar%20um%20bot%20(YOUNG%20BOT)%20e%20preciso%20de%20ajuda." target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> +258 87 905 2496
+                    </a>
+                    <a href="https://wa.me/258846257059?text=Olá!%20Gostaria%20de%20alugar%20o%20YOUNG%20BOT%20para%20meu%20grupo." target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> +258 84 625 7059
+                    </a>
+                    <a href="https://wa.me/258841621121?text=Quero%20contratar%20o%20BOT%20e%20saber%20mais%20sobre%20planos." target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> +258 84 162 1121
+                    </a>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.8rem; background: #00000033; border-radius: 1rem; padding: 0.5rem;">
+                    <i class="fas fa-check-circle" style="color:#4ade80;"></i> Após pagamento, envie o comprovativo para qualquer número acima e o bot será ativado em minutos.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- RENOVAÇÃO + EXTRA / lembrete final -->
+    <div class="glass-card" style="padding: 1.4rem; margin-top: 0.8rem; text-align: center;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem;">
+            <div><i class="fas fa-charging-station"></i> ⚡ Activação imediata</div>
+            <div><i class="fas fa-clock"></i> Suporte 24/7 via WhatsApp</div>
+            <div><i class="fas fa-arrow-rotate-right"></i> Renove a qualquer momento com +renovar</div>
+        </div>
+    </div>
+
+    <!-- FOOTER / SLOGAN FINAL -->
+    <div class="footer-note">
+        <i class="fas fa-bolt"></i> ⚡ Active hoje, use já! ⚡ <i class="fas fa-bolt"></i>
+        <br style="display: none;" class="br-mobile">
+        <span>YOUNG BOT — Automação e controle para o seu grupo</span>
+    </div>
+</div>
+
+<!-- Script simples para copiar número M-Pesa -->
+<script>
+    (function() {
+        const copyBtn = document.getElementById('copyMpesaBtn');
+        const mpesaSpan = document.getElementById('mpesaNumber');
+        
+        function showToast(message, isError = false) {
+            // remove toast existente se houver
+            const existingToast = document.querySelector('.toast-msg');
+            if(existingToast) existingToast.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast-msg';
+            toast.textContent = message;
+            if(isError) {
+                toast.style.background = '#5a2a2a';
+                toast.style.color = '#ffb3b3';
+                toast.style.borderLeftColor = '#ff4d4d';
+            } else {
+                toast.style.background = '#1e2a1f';
+                toast.style.color = '#facc15';
+            }
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        if(copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                const numero = mpesaSpan.innerText.trim();
+                if(!numero) return;
+                navigator.clipboard.writeText(numero).then(() => {
+                    showToast(`✅ Número ${numero} copiado! Envie o pagamento para Isabel João.`);
+                }).catch(() => {
+                    // fallback
+                    const textarea = document.createElement('textarea');
+                    textarea.value = numero;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    showToast(`📋 Copiado: ${numero} (manual)`);
+                });
+            });
+        }
+        
+        // Adicionar pequeno efeito nos botões de contato para dar feedback
+        const btnsWhats = document.querySelectorAll('.whatsapp-btn');
+        btnsWhats.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // apenas feedback visual, não cancela navegação
+                console.log('Abrindo WhatsApp para contratar bot');
+            });
+        });
+    })();
+</script>
+</body>
+</html>
